@@ -1,303 +1,545 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" class="no-js">
 <head>
   <meta charset="UTF-8">
-  <title>TCC - Beatriz & Enzo</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Métis: The Smart City Protocol | TCC IME-USP</title>
+  <meta name="description" content="Métis: The Smart City Protocol. Jogo de cartas para celular sobre gestão de cidades e cidades inteligentes, Trabalho de Conclusão de Curso do IME-USP.">
+  <meta name="theme-color" content="#0b1026">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-
-  <style>
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      margin: 0;
-      background: #fffafc;
-      color: #333;
-    }
-
-    header {
-      background: linear-gradient(135deg, #fbd5e5, #fff3b0);
-      padding: 40px 20px;
-      text-align: center;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 2.2em;
-    }
-
-    nav {
-      background: #ffffff;
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      padding: 10px;
-      border-bottom: 1px solid #eee;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: #555;
-      font-weight: bold;
-    }
-
-    nav a:hover {
-      color: #d63384;
-    }
-
-    section {
-      max-width: 900px;
-      margin: 30px auto;
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    }
-
-    h2 {
-      margin-top: 0;
-      color: #d63384;
-    }
-
-    .member {
-      margin-bottom: 15px;
-    }
-
-    .tag {
-      display: inline-block;
-      background: #fff3b0;
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 0.8em;
-      margin-top: 5px;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 10px 15px;
-      background: #fbd5e5;
-      border-radius: 8px;
-      text-decoration: none;
-      color: #333;
-      font-weight: bold;
-    }
-
-    .button.disabled {
-      opacity: 0.5;
-      pointer-events: none;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #888;
-    }
-  </style>
 </head>
 
 <body>
 
-  <header>
-    <h1>Trabalho de Conclusão de Curso</h1>
-    <p>Beatriz Gonzaga Correia da Silva & Enzo Takeshi Ikeda</p>
+  <header class="hero" id="inicio">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="eyebrow">Trabalho de Conclusão de Curso · Ciência da Computação · IME-USP</p>
+      <h1 class="hero-title">
+        <img class="hero-logo" src="imagens/logo_metis.png" alt="Métis: The Smart City Protocol" width="520" height="320">
+      </h1>
+      <p class="hero-tagline">Você governa esta cidade.</p>
+      <p class="hero-names">Beatriz Gonzaga Correia da Silva &amp; Enzo Takeshi Ikeda</p>
+      <div class="highlights">
+        <a class="button primary" href="https://github.com/EnzoIkeda/Metis/releases/download/v2.0.0/Metis-2.0.0-2026-11-24.apk">Baixar o jogo para Android (APK v2.0.0)</a>
+        <a class="button secondary" href="#trailer">Ver trailer</a>
+        <a class="button secondary" href="documentos/Monografia_Bea_e_Enzo.pdf" target="_blank" rel="noopener noreferrer">Ler a monografia</a>
+      </div>
+      <p class="highlights-note">Defesa realizada em 07/12/2026.</p>
+    </div>
   </header>
 
-  <nav>
-    <a href="#sobre">Sobre</a>
-    <a href="#projeto">Projeto</a>
-    <a href="#equipe">Equipe</a>
-    <a href="#trailer">Trailer</a>
-    <a href="#documentos">Documentos</a>
-    <a href="#cronograma">Cronograma</a>
+  <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+    <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+  <div class="menu-overlay" hidden></div>
+  <nav class="drawer" id="menu" aria-label="Seções do site">
+    <div class="drawer-head">
+      <img src="imagens/logo_metis.png" alt="Métis" width="520" height="320">
+    </div>
+    <div class="drawer-links">
+      <a href="#inicio">Início</a>
+      <a href="#trailer">Trailer</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#projeto">Projeto</a>
+      <a href="#como-se-joga">Como se joga</a>
+      <a href="#baralhos">Os quatro baralhos</a>
+      <a href="#cartas">Almanaque de cartas</a>
+      <a href="#parametros">Nove parâmetros</a>
+      <a href="#tecnologia">Tecnologia tem custo</a>
+      <a href="#educativo">O jogo se explica</a>
+      <a href="#cidade">Uma cidade viva</a>
+      <a href="#numeros">Em números</a>
+      <a href="#balanceamento">Balanceamento</a>
+      <a href="#como-foi-feito">Como foi feito</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#documentos">Documentos</a>
+      <a href="#cronograma">Cronograma</a>
+      <a href="#creditos">Créditos</a>
+      <a href="#citar">Como citar</a>
+    </div>
+    <a class="drawer-apk" href="https://github.com/EnzoIkeda/Metis/releases/download/v2.0.0/Metis-2.0.0-2026-11-24.apk">Baixar o APK</a>
   </nav>
 
-  <section id="sobre">
-    <h2>Sobre</h2>
-    <p>
-      Este site reúne informações, documentos e atualizações sobre o desenvolvimento do nosso Trabalho de Conclusão de Curso.
-    </p>
-  </section>
+  <main>
 
-  <section id="projeto">
-    <h2>Projeto</h2>
+    <section id="trailer" class="panel reveal">
+      <h2>Trailer de Métis</h2>
+      <video class="trailer-video" controls preload="metadata" playsinline poster="imagens/capa_trailer.jpg" aria-label="Trailer do jogo Métis">
+        <source src="videos/trailer.mp4" type="video/mp4">
+        Seu navegador não consegue reproduzir o vídeo.
+        <a href="videos/trailer.mp4">Abrir o trailer em MP4</a>
+      </video>
+    </section>
 
-    <p><strong>Título:</strong> <em>Métis</em> - The Smart City Protocol</p>
+    <section id="sobre" class="panel reveal">
+      <h2>Sobre</h2>
+      <p>
+        Este site reúne informações, documentos e atualizações sobre o desenvolvimento do nosso Trabalho de Conclusão de Curso.
+      </p>
+    </section>
 
-    <p><strong>Resumo:</strong></p>
-    <p>
-      O projeto propõe o desenvolvimento de um jogo eletrônico no estilo puzzle estratégico, que incorpora simulações baseadas em modelos computacionais aplicados ao contexto de smart cities.
-    </p>
-    <p>
-      O jogador assume o papel de um administrador responsável por equilibrar diferentes métricas urbanas (sociais, econômicas e ambientais) por meio de decisões representadas como cartas.
-    </p>
-    <p>
-      Cada fase do jogo busca representar, de forma interativa, dinâmicas e desafios associados à transição de metrópoles para modelos urbanos inteligentes e sustentáveis.
-    </p>
+    <section id="projeto" class="panel reveal">
+      <h2>Projeto</h2>
 
-    <span class="tag">Game Dev</span>
-    <span class="tag">Simulação</span>
-    <span class="tag">Smart Cities</span>
+      <p><strong>Título:</strong> <em>Métis</em> - The Smart City Protocol</p>
 
-  </section>
+      <p><strong>Resumo:</strong></p>
+      <p>
+        O projeto propõe o desenvolvimento de um jogo eletrônico no estilo puzzle estratégico, que incorpora simulações baseadas em modelos computacionais aplicados ao contexto de smart cities.
+      </p>
+      <p>
+        O jogador assume o papel de um administrador responsável por equilibrar diferentes métricas urbanas (sociais, econômicas e ambientais) por meio de decisões representadas como cartas.
+      </p>
+      <p>
+        Cada fase do jogo busca representar, de forma interativa, dinâmicas e desafios associados à transição de metrópoles para modelos urbanos inteligentes e sustentáveis.
+      </p>
 
-  <section id="equipe">
-    <h2>Equipe</h2>
+      <span class="tag">Game Dev</span>
+      <span class="tag">Simulação</span>
+      <span class="tag">Smart Cities</span>
+    </section>
 
-    <div class="member">
-      <strong>Beatriz Gonzaga Correia da Silva</strong><br>
-      <em>beatriz.gcs@usp.br</em>
-    </div>
-
-    <div class="member">
-      <strong>Enzo Takeshi Ikeda</strong><br>
-      <em>enzo.ikeda@usp.br</em>
-    </div>
-
-    <div class="member">
-      <strong>Orientador:</strong><br>
-      Paulo Andre Vechiatto de Miranda<br>
-      <em>pmiranda@ime.usp.br</em>
-    </div>
-
-  </section>
-
-  <section id="trailer">
-    <h2>Trailer de Métis</h2>
-    <video class="trailer-video" controls preload="metadata" playsinline aria-label="Trailer do jogo Métis">
-      <source src="videos/trailer.mp4" type="video/mp4">
-      Seu navegador não consegue reproduzir o vídeo.
-      <a href="videos/trailer.mp4">Abrir o trailer em MP4</a>
-    </video>
-  </section>
-
-  <section id="documentos">
-    <h2>Documentos</h2>
-
-    <div class="document-item">
-      <p><strong>Proposta:</strong></p>
-      <a class="button" href="documentos/proposta_tcc_2.pdf" target="_blank" rel="noopener noreferrer">
-        Ver proposta (PDF)
-      </a>
-    </div>
-
-    <div class="document-item">
-      <p><strong>Monografia:</strong></p>
-      <a class="button" href="documentos/Monografia_Bea_e_Enzo.pdf" target="_blank" rel="noopener noreferrer">
-        Ver monografia (PDF)
-      </a>
-    </div>
-
-    <div class="document-item">
-      <p><strong>Pôster do TCC:</strong></p>
-      <a class="button" href="documentos/poster_final.pdf" target="_blank" rel="noopener noreferrer">
-        Ver pôster (PDF)
-      </a>
-    </div>
-
-    <div class="document-item">
-      <p><strong>Apresentação:</strong></p>
-      <div class="document-links">
-        <a class="button" href="documentos/TCC_bea_enzo.pdf" target="_blank" rel="noopener noreferrer">
-          Ver slides (PDF)
-        </a>
-        <a class="button" href="https://canva.link/1zrnafbpwfr01nw" target="_blank" rel="noopener noreferrer">
-          Abrir apresentação no Canva
-        </a>
+    <section id="como-se-joga" class="panel reveal">
+      <h2>Como se joga</h2>
+      <div class="split">
+        <ol class="steps">
+          <li>
+            <span class="step-n">1</span>
+            <div>
+              <h3>Escolha um baralho</h3>
+              <p>Cada baralho é uma proposta de governo, com pontos fortes e fracos.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-n">2</span>
+            <div>
+              <h3>Jogue uma carta por turno</h3>
+              <p>Cada carta é uma política pública ou tecnologia real, com custo e efeitos nos indicadores da cidade.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-n">3</span>
+            <div>
+              <h3>Enfrente o evento</h3>
+              <p>Crises, oportunidades e dilemas sem resposta certa mudam a cidade a cada turno.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-n">4</span>
+            <div>
+              <h3>Sobreviva 20 turnos</h3>
+              <p>A fase é vencida quando a cidade chega ao fim sem o Bem-estar cair ao nível crítico. A rodada tem três cidades e um chefe.</p>
+            </div>
+          </li>
+        </ol>
+        <figure class="clip clip-tall">
+          <video class="autoplay" muted loop playsinline preload="none" poster="videos/jogo/loop_fase.jpg" aria-label="Um turno do jogo, passo a passo">
+            <source src="videos/jogo/loop_fase.mp4" type="video/mp4">
+          </video>
+          <figcaption>Um turno, do começo ao fim.</figcaption>
+        </figure>
       </div>
-      <p class="document-note">(O link do Canva também está na primeira página dos slides; por lá, os vídeos da apresentação podem ser exibidos.)</p>
-    </div>
+    </section>
 
-    <div class="document-item">
-      <p><strong>Código / Repositório:</strong></p>
-      <div class="document-links">
-        <a class="button" href="https://github.com/EnzoIkeda/Metis" target="_blank" rel="noopener noreferrer">
-          Ver repositório no GitHub
-        </a>
-        <a class="button" href="https://github.com/EnzoIkeda/Metis/releases" target="_blank" rel="noopener noreferrer">
-          Baixar APK (releases)
-        </a>
+    <section id="baralhos" class="panel reveal">
+      <h2>Os quatro baralhos</h2>
+      <p class="lead">Não existe um caminho certo. Um dos baralhos vence sem investir em Pesquisa.</p>
+      <div class="decks">
+        <article class="deck deck-sust">
+          <h3>Sustentabilidade</h3>
+          <img src="imagens/cartas/ParqueEolico.jpg" alt="Arte da carta Parque Eólico" width="400" height="394" loading="lazy">
+          <p>Acelera Sustentabilidade e Bem-estar, mas é fraco em Renda e Energia.</p>
+          <span class="deck-meta">36 cartas</span>
+        </article>
+        <article class="deck deck-ind">
+          <h3>Indústria</h3>
+          <img src="imagens/cartas/ManufaturaAvancada40.jpg" alt="Arte da carta Manufatura Avançada 4.0" width="400" height="394" loading="lazy">
+          <p>Acelera Renda, mas pressiona Sustentabilidade e Saúde.</p>
+          <span class="deck-meta">28 cartas</span>
+        </article>
+        <article class="deck deck-aut">
+          <h3>Automação</h3>
+          <img src="imagens/cartas/GemeoDigitalDaCidade.jpg" alt="Arte da carta Gêmeo Digital da Cidade" width="400" height="394" loading="lazy">
+          <p>Acelera Pesquisa e Mobilidade, mas pressiona Segurança e População.</p>
+          <span class="deck-meta">36 cartas</span>
+        </article>
+        <article class="deck deck-com">
+          <h3>Comunitário</h3>
+          <div class="deck-icons" aria-hidden="true">
+            <img src="imagens/icones/bem-estar.png" alt="" width="128" height="128">
+            <img src="imagens/icones/populacao.png" alt="" width="128" height="128">
+            <img src="imagens/icones/sustentabilidade.png" alt="" width="128" height="128">
+          </div>
+          <p>Aposta em comunidade e meio ambiente com cartas baratas, mas abre mão da Pesquisa.</p>
+          <span class="deck-meta">33 cartas · "Cidade Lenta"</span>
+        </article>
       </div>
-    </div>
+    </section>
 
-  </section>
+    <section id="cartas" class="panel reveal">
+      <h2>Almanaque de cartas</h2>
+      <p class="lead">Todas as 68 cartas do jogo, com os efeitos e o projeto real por trás de cada uma. Toque numa carta para abrir a ficha.</p>
+      <div class="alm-controls">
+        <input id="alm-busca" class="alm-search" type="search" placeholder="Buscar carta, tecnologia ou cidade..." aria-label="Buscar carta">
+        <div class="alm-filters" role="group" aria-label="Filtrar por baralho" id="alm-baralhos"></div>
+        <div class="alm-filters" role="group" aria-label="Filtrar por nível" id="alm-niveis"></div>
+      </div>
+      <p class="alm-count" id="alm-contagem" aria-live="polite"></p>
+      <ul class="alm-grid" id="alm-grade"></ul>
+      <noscript><p>O almanaque precisa de JavaScript.</p></noscript>
+    </section>
 
-  <section id="cronograma">
-    <h2>Cronograma</h2>
+    <dialog class="alm-dialog" id="alm-ficha" aria-labelledby="ficha-nome">
+      <button type="button" class="alm-close" id="alm-fechar" aria-label="Fechar">&times;</button>
+      <div class="ficha" id="ficha-corpo"></div>
+    </dialog>
 
-    <table>
-      <tr>
-        <th>Mês</th>
-        <th>Atividades</th>
-      </tr>
+    <section id="parametros" class="panel reveal">
+      <h2>Nove parâmetros, uma cidade</h2>
+      <p class="lead">Nenhum indicador muda sozinho. A cada turno, 47 ligações entre os parâmetros espalham o efeito de cada decisão.</p>
+      <div class="split split-map">
+        <div class="relation-map">
+          <svg id="mapa" viewBox="0 0 400 400" role="img" aria-label="Mapa de relações entre os nove parâmetros"></svg>
+        </div>
+        <div class="relation-info" aria-live="polite">
+          <h3 id="mapa-titulo">Toque em um parâmetro</h3>
+          <p id="mapa-texto">As setas mostram quais outros parâmetros ele influencia a cada turno.</p>
+          <ul id="mapa-lista"></ul>
+          <p class="legend">
+            <span class="dot dot-pos"></span> ajuda
+            <span class="dot dot-neg"></span> atrapalha
+            <span class="dot dot-part"></span> compõe o Bem-estar
+          </p>
+          <p class="note">A força de cada ligação depende de onde está o parâmetro de origem: acima de 50, uma seta verde empurra o outro para cima; abaixo de 50, para baixo. Em crise (até 25) o que pesa contra fica mais forte, e em excesso (a partir de 75) o ganho diminui.</p>
+        </div>
+      </div>
+    </section>
 
-      <tr>
-        <td>Abril</td>
-        <td>Definição do tema, criação da página do TCC e elaboração da proposta</td>
-      </tr>
+    <section id="tecnologia" class="panel reveal">
+      <h2>Tecnologia tem custo</h2>
+      <p class="lead">No jogo, a tecnologia é um meio, não uma trajetória obrigatória de progresso. Muitos eventos vêm de casos reais.</p>
+      <div class="cases">
+        <article class="case">
+          <h3>Ataque cibernético</h3>
+          <p>Em 2018, um ataque de <em>ransomware</em> derrubou sistemas da prefeitura de Atlanta, nos Estados Unidos.</p>
+          <a href="https://en.wikipedia.org/wiki/Atlanta_government_ransomware_attack" target="_blank" rel="noopener noreferrer">Fonte</a>
+        </article>
+        <article class="case">
+          <h3>Reação à vigilância</h3>
+          <p>O bairro inteligente que a Sidewalk Labs planejava em Toronto foi cancelado em 2020, depois de críticas sobre privacidade.</p>
+          <a href="https://en.wikipedia.org/wiki/Sidewalk_Toronto" target="_blank" rel="noopener noreferrer">Fonte</a>
+        </article>
+        <article class="case">
+          <h3>Fratura digital</h3>
+          <p>Quando os serviços passam para a internet, quem não tem acesso fica de fora. A pesquisa TIC Domicílios mede essa diferença no Brasil.</p>
+          <a href="https://cetic.br/pt/pesquisa/domicilios/" target="_blank" rel="noopener noreferrer">Fonte</a>
+        </article>
+        <article class="case">
+          <h3>Automação e emprego</h3>
+          <p>Triagem mecanizada de recicláveis aumenta a escala, mas é fonte de renda de catadores. A Lei 12.305/2010 prevê integrá-los.</p>
+          <a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12305.htm" target="_blank" rel="noopener noreferrer">Fonte</a>
+        </article>
+        <article class="case">
+          <h3>BRT ou viaduto?</h3>
+          <p>Via nova costuma atrair carro novo: em cidades dos Estados Unidos, a quilometragem dirigida cresce na proporção das vias.</p>
+          <a href="https://www.nber.org/papers/w15376" target="_blank" rel="noopener noreferrer">Fonte</a>
+        </article>
+      </div>
+      <div class="slider slider-medium" aria-roledescription="carrossel" aria-label="Eventos e dilemas no jogo">
+        <button type="button" class="slider-arrow prev" aria-label="Anterior">&#8249;</button>
+        <div class="slider-track" tabindex="0">
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 de 2: Evento de reação à vigilância urbana no jogo">
+            <div class="slide-stage">
+              <video class="autoplay" muted loop playsinline preload="none" poster="videos/jogo/riscos_eventos.jpg" aria-label="Evento de reação à vigilância urbana no jogo">
+                <source src="videos/jogo/riscos_eventos.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption><strong>Eventos</strong><span>Cada evento traz o caso real por trás, com a ficha no almanaque.</span></figcaption>
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 de 2: Dilema BRT ou viaduto no jogo">
+            <div class="slide-stage">
+              <video class="autoplay" muted loop playsinline preload="none" poster="videos/jogo/dilema_brt.jpg" aria-label="Dilema BRT ou viaduto no jogo">
+                <source src="videos/jogo/dilema_brt.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption><strong>Dilemas</strong><span>Toda escolha tem um custo: o jogador decide, e a consequência pode chegar turnos depois.</span></figcaption>
+          </figure>
+        </div>
+        <button type="button" class="slider-arrow next" aria-label="Próximo">&#8250;</button>
+        <div class="slider-dots"><button type="button" class="slider-dot" aria-label="Ir para Eventos"></button><button type="button" class="slider-dot" aria-label="Ir para Dilemas"></button></div>
+      </div>
+    </section>
 
-      <tr>
-        <td>Maio</td>
-        <td>Refinamento do conceito, definição das mecânicas principais e estudo de referências</td>
-      </tr>
+    <section id="educativo" class="panel reveal">
+      <h2>O jogo se explica</h2>
+      <p class="lead">Em vez de uma caixa-preta, o jogo mostra por que cada número mudou e de onde vem cada conteúdo.</p>
+      <div class="slider" aria-roledescription="carrossel" aria-label="Recursos que explicam o jogo">
+        <button type="button" class="slider-arrow prev" aria-label="Anterior">&#8249;</button>
+        <div class="slider-track" tabindex="0">
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 de 4: Janela Por que mudou?">
+            <div class="slide-stage">
+              <video class="autoplay" muted loop playsinline preload="none" poster="videos/jogo/por_que_mudou.jpg" aria-label="Janela Por que mudou?">
+                <source src="videos/jogo/por_que_mudou.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption><strong>"Por que mudou?"</strong><span>Cada parcela da variação de um parâmetro no turno: a carta, a manutenção, o efeito de cada outro parâmetro e o evento.</span></figcaption>
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 de 4: Mapa de relações">
+            <div class="slide-stage">
+              <video class="autoplay" muted loop playsinline preload="none" poster="videos/jogo/mapa_relacoes.jpg" aria-label="Mapa de relações">
+                <source src="videos/jogo/mapa_relacoes.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption><strong>Mapa de relações</strong><span>As ligações entre os parâmetros, com a força de cada uma no momento.</span></figcaption>
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 de 4: Jornal A Tribuna do Turno">
+            <div class="slide-stage">
+              <video class="autoplay" muted loop playsinline preload="none" poster="videos/jogo/jornal.jpg" aria-label="Jornal A Tribuna do Turno">
+                <source src="videos/jogo/jornal.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption><strong>A Tribuna do Turno</strong><span>Um jornal conta o que aconteceu na cidade a cada turno.</span></figcaption>
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 de 4: Almanaque de fichas">
+            <div class="slide-stage">
+              <video class="autoplay" muted loop playsinline preload="none" poster="videos/jogo/almanaque.jpg" aria-label="Almanaque de fichas">
+                <source src="videos/jogo/almanaque.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption><strong>Almanaque</strong><span>Fichas com o projeto real por trás de cada carta e evento, e as fontes.</span></figcaption>
+          </figure>
+        </div>
+        <button type="button" class="slider-arrow next" aria-label="Próximo">&#8250;</button>
+        <div class="slider-dots"><button type="button" class="slider-dot" aria-label="Ir para Por que mudou?"></button><button type="button" class="slider-dot" aria-label="Ir para Mapa de relações"></button><button type="button" class="slider-dot" aria-label="Ir para A Tribuna do Turno"></button><button type="button" class="slider-dot" aria-label="Ir para Almanaque"></button></div>
+      </div>
+      <p class="note tap-hint">Toque no vídeo para ver em tela cheia.</p>
+      <p class="note">O trabalho não mediu aprendizagem com jogadores: o que ele sustenta são indícios do potencial educativo, pelo projeto e pela simulação.</p>
+    </section>
 
-      <tr>
-        <td>Junho</td>
-        <td>Desenvolvimento inicial do protótipo e preparação para o pitch</td>
-      </tr>
+    <section id="cidade" class="panel reveal">
+      <h2>Uma cidade viva</h2>
+      <div class="slider slider-wide" aria-roledescription="carrossel" aria-label="A cidade do jogo">
+        <button type="button" class="slider-arrow prev" aria-label="Anterior">&#8249;</button>
+        <div class="slider-track" tabindex="0">
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 de 3: Cidades geradas por procedimento">
+            <div class="slide-stage">
+              <video class="autoplay" muted loop playsinline preload="none" poster="videos/jogo/wfc_cidades.jpg" aria-label="Cidades geradas por procedimento">
+                <source src="videos/jogo/wfc_cidades.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption><strong>Cidade gerada</strong><span>Ruas e quarteirões gerados a cada fase.</span></figcaption>
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 de 3: Ruas que acendem com a Pesquisa">
+            <div class="slide-stage">
+              <video class="autoplay" muted loop playsinline preload="none" poster="videos/jogo/ruas_pesquisa.jpg" aria-label="Ruas que acendem com a Pesquisa">
+                <source src="videos/jogo/ruas_pesquisa.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption><strong>Ruas que acendem</strong><span>As ruas acendem conforme a cidade investe em Pesquisa.</span></figcaption>
+          </figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 de 3: Passeio em primeira pessoa">
+            <div class="slide-stage">
+              <video class="autoplay" muted loop playsinline preload="none" poster="videos/jogo/passeio.jpg" aria-label="Passeio em primeira pessoa">
+                <source src="videos/jogo/passeio.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption><strong>Passeio</strong><span>Dá para passear pela cidade em primeira pessoa.</span></figcaption>
+          </figure>
+        </div>
+        <button type="button" class="slider-arrow next" aria-label="Próximo">&#8250;</button>
+        <div class="slider-dots"><button type="button" class="slider-dot" aria-label="Ir para Cidade gerada"></button><button type="button" class="slider-dot" aria-label="Ir para Ruas que acendem"></button><button type="button" class="slider-dot" aria-label="Ir para Passeio"></button></div>
+      </div>
+    </section>
 
-      <tr class="checkpoint">
-        <td colspan="2">Checkpoint: versão alfa completa e pitch apresentado</td>
-      </tr>
+    <section id="numeros" class="panel reveal">
+      <h2>O projeto em números</h2>
+      <ul class="stats">
+        <li><strong>68</strong><span>cartas</span></li>
+        <li><strong>53</strong><span>eventos</span></li>
+        <li><strong>6</strong><span>dilemas</span></li>
+        <li><strong>4</strong><span>chefes</span></li>
+        <li><strong>9</strong><span>parâmetros</span></li>
+        <li><strong>47</strong><span>ligações entre eles</span></li>
+        <li><strong>156</strong><span>fichas no almanaque</span></li>
+        <li><strong>231</strong><span>notícias no jornal</span></li>
+      </ul>
+    </section>
 
-      <tr>
-        <td>Julho</td>
-        <td>Evolução do protótipo e implementação das mecânicas básicas</td>
-      </tr>
+    <section id="balanceamento" class="panel reveal">
+      <h2>Balanceamento por jogadores simulados</h2>
+      <p class="lead">Dezenas de milhares de partidas foram jogadas por jogadores sintéticos, com as mesmas regras do jogo, para calibrar cartas, eventos e cidades.</p>
+      <div class="chart" role="img" aria-label="Taxa de vitória por tipo de jogador, na fase 1 e nas cidades difíceis, versão 2.0">
+        <div class="chart-legend"><span class="dot dot-f1"></span> Fase 1 <span class="dot dot-df"></span> Cidades difíceis</div>
+        <div class="bars">
+          <div class="bar-group"><div class="bar-pair"><div class="bar f1" style="--v:32"><b>32%</b></div><div class="bar df" style="--v:17"><b>17%</b></div></div><span>Aleatória</span></div>
+          <div class="bar-group"><div class="bar-pair"><div class="bar f1" style="--v:68"><b>68%</b></div><div class="bar df" style="--v:42"><b>42%</b></div></div><span>Gulosa</span></div>
+          <div class="bar-group"><div class="bar-pair"><div class="bar f1" style="--v:67"><b>67%</b></div><div class="bar df" style="--v:49"><b>49%</b></div></div><span>Equilibrada</span></div>
+          <div class="bar-group"><div class="bar-pair"><div class="bar f1" style="--v:77"><b>77%</b></div><div class="bar df" style="--v:62"><b>62%</b></div></div><span>MCTS</span></div>
+        </div>
+        <p class="chart-caption">Taxa de vitória na versão 2.0. A aleatória joga ao acaso, a gulosa e a equilibrada escolhem a melhor carta do turno, e o MCTS planeja simulando turnos à frente.</p>
+      </div>
+      <p>Quem planeja vence bem mais do que quem joga ao acaso: jogar bem importa. Mesmo o MCTS perde em parte das cidades difíceis: jogar bem não basta para vencer sempre.</p>
+    </section>
 
-      <tr>
-        <td>Agosto</td>
-        <td>Implementação das simulações e sistemas de métricas</td>
-      </tr>
+    <section id="como-foi-feito" class="panel reveal">
+      <h2>Como foi feito</h2>
+      <div class="arch" aria-label="Arquitetura do jogo">
+        <div class="arch-col">
+          <span class="arch-label">Na Unity</span>
+          <div class="arch-box"><h3>Cena e telas</h3><p>Mostram o jogo e recebem os toques.</p></div>
+          <div class="arch-box"><h3>Dados</h3><p>Cartas, eventos e chefes editáveis, fora do código.</p></div>
+        </div>
+        <div class="arch-core">
+          <span class="arch-label">Compartilhado</span>
+          <div class="arch-box core"><h3>Núcleo: as regras</h3><p>C# puro, sem a Unity: turno, indicadores, baralho e matriz de ligações.</p></div>
+        </div>
+        <div class="arch-col">
+          <span class="arch-label">Fora da Unity</span>
+          <div class="arch-box"><h3>Testes de lógica</h3><p>Conferem as regras sem abrir a Unity.</p></div>
+          <div class="arch-box"><h3>Simulador</h3><p>Joga milhares de partidas com as mesmas regras.</p></div>
+        </div>
+      </div>
+      <div class="split split-even">
+        <div>
+          <h3>Tecnologias</h3>
+          <ul class="chips">
+            <li>Unity 6</li><li>C#</li><li>URP</li><li>uGUI e TextMeshPro</li><li>Android</li><li>.NET e NUnit</li><li>Python e Jupyter</li><li>GitHub Actions</li>
+          </ul>
+          <h3>Padrões de projeto</h3>
+          <ul class="chips">
+            <li>Máquina de estados</li><li>Observer</li><li>Type Object e dados editáveis</li><li>Game Loop e Update Method</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Versões do jogo</h3>
+          <ol class="versions">
+            <li><b>0.1.0</b> beta, 22/09/2026</li>
+            <li><b>0.1.1</b> beta, 28/09/2026</li>
+            <li><b>1.0.0</b> 12/10/2026</li>
+            <li><b>2.0.0</b> 24/11/2026: chefes, negociação, fases temáticas, dilemas, baralho Comunitário e a cidade gerada</li>
+          </ol>
+          <a class="button secondary small" href="https://github.com/EnzoIkeda/Metis/releases" target="_blank" rel="noopener noreferrer">Todas as versões</a>
+        </div>
+      </div>
+    </section>
 
-      <tr>
-        <td>Setembro</td>
-        <td>Expansão das funcionalidades, balanceamento e testes</td>
-      </tr>
+    <section id="equipe" class="panel reveal">
+      <h2>Equipe</h2>
+      <div class="team">
+        <div class="member">
+          <strong>Beatriz Gonzaga Correia da Silva</strong>
+          <em>beatriz.gcs@usp.br</em>
+        </div>
+        <div class="member">
+          <strong>Enzo Takeshi Ikeda</strong>
+          <em>enzo.ikeda@usp.br</em>
+        </div>
+        <div class="member">
+          <span class="member-role">Orientador</span>
+          <strong>Paulo Andre Vechiatto de Miranda</strong>
+          <em>pmiranda@ime.usp.br</em>
+        </div>
+      </div>
+    </section>
 
-      <tr>
-        <td>Outubro</td>
-        <td>Refinamento do jogo, melhorias visuais e integração dos sistemas</td>
-      </tr>
+    <section id="documentos" class="panel reveal">
+      <h2>Documentos</h2>
+      <div class="docs">
+        <div class="document-item">
+          <p><strong>Proposta</strong></p>
+          <a class="button" href="documentos/proposta_tcc_2.pdf" target="_blank" rel="noopener noreferrer">Ver proposta (PDF)</a>
+        </div>
+        <div class="document-item">
+          <p><strong>Monografia</strong></p>
+          <a class="button" href="documentos/Monografia_Bea_e_Enzo.pdf" target="_blank" rel="noopener noreferrer">Ver monografia (PDF)</a>
+        </div>
+        <div class="document-item">
+          <p><strong>Pôster do TCC</strong></p>
+          <a class="button" href="documentos/poster_final.pdf" target="_blank" rel="noopener noreferrer">Ver pôster (PDF)</a>
+        </div>
+        <div class="document-item">
+          <p><strong>Apresentação</strong></p>
+          <div class="document-links">
+            <a class="button" href="documentos/TCC_bea_enzo.pdf" target="_blank" rel="noopener noreferrer">Ver slides (PDF)</a>
+            <a class="button" href="https://canva.link/1zrnafbpwfr01nw" target="_blank" rel="noopener noreferrer">Abrir apresentação no Canva</a>
+          </div>
+          <p class="document-note">(O link do Canva também está na primeira página dos slides; por lá, os vídeos da apresentação podem ser exibidos.)</p>
+        </div>
+        <div class="document-item">
+          <p><strong>Código / Repositório</strong></p>
+          <div class="document-links">
+            <a class="button" href="https://github.com/EnzoIkeda/Metis" target="_blank" rel="noopener noreferrer">Ver repositório no GitHub</a>
+            <a class="button" href="https://github.com/EnzoIkeda/Metis/releases" target="_blank" rel="noopener noreferrer">Baixar APK (releases)</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <tr class="checkpoint">
-        <td colspan="2">Checkpoint: versão beta completa</td>
-      </tr>
+    <section id="cronograma" class="panel reveal">
+      <h2>Cronograma</h2>
+      <ol class="timeline">
+        <li class="done"><span class="t-month">Abril</span><p>Definição do tema, criação da página do TCC e elaboração da proposta</p></li>
+        <li class="done"><span class="t-month">Maio</span><p>Refinamento do conceito, definição das mecânicas principais e estudo de referências</p></li>
+        <li class="done"><span class="t-month">Junho</span><p>Desenvolvimento inicial do protótipo e preparação para o pitch</p></li>
+        <li class="checkpoint"><p>Checkpoint concluído: versão alfa completa e pitch apresentado</p></li>
+        <li class="done"><span class="t-month">Julho</span><p>Evolução do protótipo e implementação das mecânicas básicas</p></li>
+        <li class="done"><span class="t-month">Agosto</span><p>Implementação das simulações e sistemas de métricas</p></li>
+        <li class="done"><span class="t-month">Setembro</span><p>Expansão das funcionalidades, balanceamento e testes</p></li>
+        <li class="done"><span class="t-month">Outubro</span><p>Refinamento do jogo, melhorias visuais e integração dos sistemas</p></li>
+        <li class="checkpoint"><p>Checkpoint concluído: versão 1.0.0 do jogo publicada em 12/10/2026</p></li>
+        <li class="done"><span class="t-month">Novembro</span><p>Finalização do projeto, versão 2.0.0 do jogo e entrega da monografia</p></li>
+        <li class="checkpoint"><p>Checkpoint concluído: versão final (2.0.0) publicada em 24/11/2026</p></li>
+        <li class="done"><span class="t-month">Dezembro</span><p>Defesa realizada em 07/12/2026 e preparação do pôster</p></li>
+        <li><span class="t-month">Janeiro (REC)</span><p>Ajustes finais e entrega revisada, se necessário</p></li>
+      </ol>
+    </section>
 
-      <tr>
-        <td>Novembro</td>
-        <td>Finalização do projeto e entrega da monografia</td>
-      </tr>
+    <section id="creditos" class="panel reveal">
+      <h2>Créditos e licenças</h2>
+      <ul class="credits">
+        <li><strong>Modelos da cidade:</strong> SimplePoly City e Cartoon FX Remaster Free (JMO Assets), da Unity Asset Store, sob a licença padrão da loja.</li>
+        <li><strong>Barcos, palmeiras, veículos de serviço e peças industriais:</strong> pacotes Car Kit, City Kit Industrial, Nature Kit, Pirate Kit e Watercraft Kit, da <a href="https://kenney.nl" target="_blank" rel="noopener noreferrer">Kenney</a>, sob CC0.</li>
+        <li><strong>Músicas de abertura, fim de rodada e crise</strong>, do OpenGameArt, sob CC0:
+          <a href="https://opengameart.org/content/cool-city" target="_blank" rel="noopener noreferrer">"Cool City"</a> (MintoDog),
+          <a href="https://opengameart.org/content/sad-game-over" target="_blank" rel="noopener noreferrer">"Sad game over"</a> (Emma_MA),
+          <a href="https://opengameart.org/content/victory-fanfare-short" target="_blank" rel="noopener noreferrer">"Victory Fanfare Short"</a> (cynicmusic) e
+          <a href="https://opengameart.org/content/tension-and-distress" target="_blank" rel="noopener noreferrer">"tension and distress"</a> (allen yatsura).</li>
+        <li><strong>Fonte dos títulos deste site:</strong> <a href="https://fonts.google.com/specimen/Oswald" target="_blank" rel="noopener noreferrer">Oswald</a>, sob SIL Open Font License.</li>
+        <li>Os demais recursos estão descritos na monografia, seção 8.12.</li>
+      </ul>
+    </section>
 
-      <tr class="checkpoint">
-        <td colspan="2">Checkpoint: versão final completa</td>
-      </tr>
+    <section id="citar" class="panel reveal">
+      <h2>Como citar</h2>
+      <div class="cite">
+        <div class="cite-head"><span>ABNT</span><button class="copy" type="button" data-copy="cite-abnt">Copiar</button></div>
+        <p id="cite-abnt">SILVA, Beatriz Gonzaga Correia da; IKEDA, Enzo Takeshi. <strong>Métis</strong>: The Smart City Protocol. 2026. Trabalho de Conclusão de Curso (Bacharelado em Ciência da Computação) – Instituto de Matemática e Estatística, Universidade de São Paulo, São Paulo, 2026.</p>
+      </div>
+      <div class="cite">
+        <div class="cite-head"><span>BibTeX</span><button class="copy" type="button" data-copy="cite-bib">Copiar</button></div>
+<pre id="cite-bib">@thesis{silva2026metis,
+  author      = {Silva, Beatriz Gonzaga Correia da and Ikeda, Enzo Takeshi},
+  title       = {Métis: The Smart City Protocol},
+  type        = {Trabalho de Conclusão de Curso (Bacharelado em Ciência da Computação)},
+  institution = {Instituto de Matemática e Estatística, Universidade de São Paulo},
+  location    = {São Paulo},
+  year        = {2026}
+}</pre>
+      </div>
+    </section>
 
-      <tr>
-        <td>Dezembro</td>
-        <td>Apresentação final e preparação do pôster</td>
-      </tr>
-
-      <tr>
-        <td>Janeiro (REC)</td>
-        <td>Ajustes finais e entrega revisada, se necessário</td>
-      </tr>
-
-    </table>
-  </section>
+  </main>
 
   <footer>
     <p>Última atualização: 16 de Dezembro de 2026</p>
   </footer>
 
+  <script src="cartas.js"></script>
+  <script src="script.js"></script>
+  <script src="almanaque.js"></script>
 </body>
 </html>
