@@ -6,6 +6,19 @@
 
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // trailer: toca sozinho, sem som e em loop; parado para quem reduz animações
+  var trailer = document.querySelector(".trailer-video");
+  if (trailer) {
+    trailer.muted = true;
+    if (reduced) {
+      trailer.removeAttribute("autoplay");
+      trailer.pause();
+    } else {
+      var p = trailer.play();
+      if (p && p.catch) { p.catch(function () {}); }
+    }
+  }
+
   // entrada das seções ao rolar
   var revealables = document.querySelectorAll(".reveal, .chart");
   if ("IntersectionObserver" in window && !reduced) {
