@@ -54,3 +54,32 @@
 #cronograma tr.checkpoint {
   box-shadow: none;
 }
+
+.document-item {
+  margin-bottom: 24px;
+}
+
+.document-item p {
+  margin-bottom: 0;
+}
+
+.document-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.document-note {
+  color: #666;
+  font-size: 0.9em;
+}
+
+.trailer-video {
+  display: block;
+  width: 100%;
+  max-width: 860px;
+  height: auto;
+  margin: 20px auto 0;
+  border-radius: 8px;
+  background: #222;
+}
