@@ -176,6 +176,16 @@ h3 {
   backdrop-filter: blur(4px);
 }
 
+.button.disabled,
+.button.disabled:hover {
+  background: transparent;
+  border: 1px dashed var(--muted);
+  color: var(--muted);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
 .button.small {
   padding: 8px 14px;
   font-size: 0.9em;
